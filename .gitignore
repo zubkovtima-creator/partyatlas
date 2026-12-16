@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+node_modules/
+__pycache__/
+*.log
+infra/data/
+infra/traefik/letsencrypt/acme.json
