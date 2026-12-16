@@ -1,0 +1,26 @@
+name: CI
+on:
+  pull_request:
+    branches: [dev, main]
+  push:
+    branches: [dev]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose syntax
+        run: docker compose -f infra/docker/docker-compose.yml config --quiet
+      - name: Check for hardcoded secrets
+        run: |
+          if grep -rE "(password|secret|key)\s*=\s*['\"][^'\"]+['\"]" infra/ --include="*.yml" --include="*.yaml" --include="*.env.example"; then
+            echo "Possible hardcoded secret found"
+            exit 1
+          fi
+      - name: Ensure .env is not tracked
+        run: |
+          if git ls-files | grep -qE '^infra/docker/\.env$'; then
+            echo "ERROR: .env file is tracked in git"
+            exit 1
+          fi
