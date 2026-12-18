@@ -6,3 +6,6 @@ __pycache__/
 *.log
 infra/data/
 infra/traefik/letsencrypt/acme.json
+backups/
+infra/monitoring/.env
+infra/traefik/letsencrypt/
